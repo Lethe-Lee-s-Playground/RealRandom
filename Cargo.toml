@@ -1,0 +1,18 @@
+[package]
+name = "realrandom"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "realrandom"
+crate-type = ["cdylib"]
+
+[dependencies]
+uniffi = "0.29.4"
+
+[build-dependencies]
+uniffi = { version = "0.29.4", features = ["build"] }
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
