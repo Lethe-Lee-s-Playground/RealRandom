@@ -730,9 +730,9 @@ internal interface UniffiForeignFutureCompleteVoid : com.sun.jna.Callback {
 // when the library is loaded.
 internal interface IntegrityCheckingUniffiLib : Library {
     // Integrity check functions only
-    fun uniffi_realrandom_checksum_func_reverse_integer(
+    fun uniffi_realrandom_checksum_func_get_random_u64(
 ): Short
-fun uniffi_realrandom_checksum_func_reverse_string(
+fun uniffi_realrandom_checksum_func_push_entrophy(
 ): Short
 fun ffi_realrandom_uniffi_contract_version(
 ): Int
@@ -779,10 +779,10 @@ internal interface UniffiLib : Library {
     }
 
     // FFI functions
-    fun uniffi_realrandom_fn_func_reverse_integer(`inputInteger`: Int,uniffi_out_err: UniffiRustCallStatus, 
-): Int
-fun uniffi_realrandom_fn_func_reverse_string(`inputString`: RustBuffer.ByValue,uniffi_out_err: UniffiRustCallStatus, 
-): RustBuffer.ByValue
+    fun uniffi_realrandom_fn_func_get_random_u64(uniffi_out_err: UniffiRustCallStatus, 
+): Long
+fun uniffi_realrandom_fn_func_push_entrophy(`t1`: Long,`t2`: Long,`t3`: Long,`t4`: Long,uniffi_out_err: UniffiRustCallStatus, 
+): Unit
 fun ffi_realrandom_rustbuffer_alloc(`size`: Long,uniffi_out_err: UniffiRustCallStatus, 
 ): RustBuffer.ByValue
 fun ffi_realrandom_rustbuffer_from_bytes(`bytes`: ForeignBytes.ByValue,uniffi_out_err: UniffiRustCallStatus, 
@@ -909,10 +909,10 @@ private fun uniffiCheckContractApiVersion(lib: IntegrityCheckingUniffiLib) {
 }
 @Suppress("UNUSED_PARAMETER")
 private fun uniffiCheckApiChecksums(lib: IntegrityCheckingUniffiLib) {
-    if (lib.uniffi_realrandom_checksum_func_reverse_integer() != 41760.toShort()) {
+    if (lib.uniffi_realrandom_checksum_func_get_random_u64() != 25604.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
-    if (lib.uniffi_realrandom_checksum_func_reverse_string() != 31622.toShort()) {
+    if (lib.uniffi_realrandom_checksum_func_push_entrophy() != 11415.toShort()) {
         throw RuntimeException("UniFFI API checksum mismatch: try cleaning and rebuilding your project")
     }
 }
@@ -997,23 +997,23 @@ object NoPointer
 /**
  * @suppress
  */
-public object FfiConverterInt: FfiConverter<Int, Int> {
-    override fun lift(value: Int): Int {
-        return value
+public object FfiConverterULong: FfiConverter<ULong, Long> {
+    override fun lift(value: Long): ULong {
+        return value.toULong()
     }
 
-    override fun read(buf: ByteBuffer): Int {
-        return buf.getInt()
+    override fun read(buf: ByteBuffer): ULong {
+        return lift(buf.getLong())
     }
 
-    override fun lower(value: Int): Int {
-        return value
+    override fun lower(value: ULong): Long {
+        return value.toLong()
     }
 
-    override fun allocationSize(value: Int) = 4UL
+    override fun allocationSize(value: ULong) = 8UL
 
-    override fun write(value: Int, buf: ByteBuffer) {
-        buf.putInt(value)
+    override fun write(value: ULong, buf: ByteBuffer) {
+        buf.putLong(value.toLong())
     }
 }
 
@@ -1072,23 +1072,22 @@ public object FfiConverterString: FfiConverter<String, RustBuffer.ByValue> {
         buf.putInt(byteBuf.limit())
         buf.put(byteBuf)
     }
-} fun `reverseInteger`(`inputInteger`: kotlin.Int): kotlin.Int {
-            return FfiConverterInt.lift(
+} fun `getRandomU64`(): kotlin.ULong {
+            return FfiConverterULong.lift(
     uniffiRustCall() { _status ->
-    UniffiLib.INSTANCE.uniffi_realrandom_fn_func_reverse_integer(
-        FfiConverterInt.lower(`inputInteger`),_status)
+    UniffiLib.INSTANCE.uniffi_realrandom_fn_func_get_random_u64(
+        _status)
 }
     )
     }
     
- fun `reverseString`(`inputString`: kotlin.String): kotlin.String {
-            return FfiConverterString.lift(
+ fun `pushEntrophy`(`t1`: kotlin.ULong, `t2`: kotlin.ULong, `t3`: kotlin.ULong, `t4`: kotlin.ULong)
+        = 
     uniffiRustCall() { _status ->
-    UniffiLib.INSTANCE.uniffi_realrandom_fn_func_reverse_string(
-        FfiConverterString.lower(`inputString`),_status)
+    UniffiLib.INSTANCE.uniffi_realrandom_fn_func_push_entrophy(
+        FfiConverterULong.lower(`t1`),FfiConverterULong.lower(`t2`),FfiConverterULong.lower(`t3`),FfiConverterULong.lower(`t4`),_status)
 }
-    )
-    }
+    
     
 
 

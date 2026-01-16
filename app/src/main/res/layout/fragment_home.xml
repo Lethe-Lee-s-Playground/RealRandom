@@ -1,22 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".ui.home.HomeFragment">
 
+<LinearLayout
+xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+android:orientation="vertical"
+android:padding="16dp"
+android:layout_width="match_parent"
+android:layout_height="match_parent">
+
+<!-- 顶部：距离上次更新的秒数 -->
+<TextView
+    android:id="@+id/textElapsed"
+    android:text="@string/last_update_0_s"
+    android:textSize="16sp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"/>
+
+<!-- 输入骰子数量 -->
+<EditText
+    android:id="@+id/editDiceCount"
+    android:hint="@string/dice_count"
+    android:inputType="number"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"/>
+
+
+
+    <top.thunt.realrandom.ui.DiceStripView
+        android:id="@+id/diceStrip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+<!-- 扔骰子结果 -->
     <TextView
-        android:id="@+id/text_home"
+        android:id="@+id/textResult"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:textAlignment="center"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_marginTop="6dp"
+        android:textColor="@color/material_dynamic_primary30"
+        android:textSize="42sp" />
+
+
+
+<!-- 重掷按钮 -->
+    <Button
+        android:id="@+id/buttonRoll"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/roll_again" />
+
+</LinearLayout>

@@ -1,27 +1,16 @@
 uniffi::include_scaffolding!("realrandom");
 
-pub fn reverse_string(input_string: &str) -> String {
-    input_string.chars().rev().collect()
+mod entrophy_pool;
+use std::io::Read;
+
+pub use entrophy_pool::*;
+
+pub fn push_entrophy(t1: u64, t2: u64, t3: u64, t4: u64) {
+    ENTROPHY_POOL.push_entropy(t1, t2, t3, t4);
 }
 
-pub fn reverse_integer(input_integer: i32) -> i32 {
-    let reversed = input_integer.to_string().chars().rev().collect::<String>();
-    reversed.parse::<i32>().unwrap()
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_reverses_strings() {
-        let result = reverse_string("hello world");
-        assert_eq!(result, "dlrow olleh");
-    }
-
-    #[test]
-    fn it_reverses_integers() {
-        let result = reverse_integer(123);
-        assert_eq!(result, 321);
-    }
+pub fn get_random_u64() -> u64 {
+    let mut data = [0u8; 8];
+    let _ = ENTROPHY_POOL.get_random().read_exact(&mut data);
+    u64::from_le_bytes(data)
 }

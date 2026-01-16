@@ -4,42 +4,59 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
+import android.widget.ImageView
+import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
+import androidx.fragment.app.activityViewModels
 import top.thunt.realrandom.databinding.FragmentHomeBinding
-import uniffi.realrandom.reverseInteger
-import uniffi.realrandom.reverseString
+import java.util.Locale
+
+
 
 
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
-
-    // This property is only valid between onCreateView and
-    // onDestroyView.
     private val binding get() = _binding!!
+
+    // activity 作用域的 ViewModel
+    private val diceViewModel: DiceViewModel by activityViewModels()
+
+    private val diceViews = mutableListOf<ImageView>()
+
+
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val homeViewModel =
-            ViewModelProvider(this)[HomeViewModel::class.java]
 
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
-        val root: View = binding.root
 
-        val textView: TextView = binding.textHome
-
-        val local = java.util.Locale.ROOT
-
-        homeViewModel.text.observe(viewLifecycleOwner) {
-            String.format( local,"Name: %s, Age: %d", reverseString("Lethe Lee"), reverseInteger(33889))
-                .also { textView.text = it }
+        binding.editDiceCount.addTextChangedListener { editable ->
+            diceViewModel.diceCount.value =
+                editable?.toString()?.toIntOrNull() ?: 3
         }
-        return root
+
+        binding.buttonRoll.setOnClickListener {
+            diceViewModel.roll()
+        }
+
+        diceViewModel.result.observe(viewLifecycleOwner) { result ->
+            binding.diceStrip.setDice(result.dice)
+            binding.textResult.text = buildString {
+                append("\nSum: ")
+                append(result.sum)
+            }
+        }
+
+        diceViewModel.elapsedSeconds.observe(viewLifecycleOwner) { value ->
+            binding.textElapsed.text =
+                String.format(Locale.US, "Last update: %.1f s", value)
+        }
+
+        return binding.root
     }
 
     override fun onDestroyView() {

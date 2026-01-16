@@ -1,4 +1,4 @@
 namespace realrandom {
-  string reverse_string([ByRef] string input_string);
-  i32 reverse_integer(i32 input_integer);
+  void push_entrophy(u64 t1, u64 t2, u64 t3, u64 t4);
+  u64 get_random_u64();
 };

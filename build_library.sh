@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 
+export CC_aarch64_linux_android="/home/lethe/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+# export AR_aarch64_linux_android="/home/lethe/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang"
+export AR_aarch64_linux_android="/home/lethe/Android/Sdk/ndk/29.0.13846066/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
+
+
 cargo build --release --lib \
     --target x86_64-linux-android \
     --target i686-linux-android \

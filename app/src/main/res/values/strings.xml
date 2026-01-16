@@ -3,4 +3,7 @@
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
+    <string name="last_update_0_s">Last update: 0 s</string>
+    <string name="dice_count">Dice count</string>
+    <string name="roll_again">Roll Again</string>
 </resources>
