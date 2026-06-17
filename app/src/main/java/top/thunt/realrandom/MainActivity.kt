@@ -118,7 +118,7 @@ class MainActivity : AppCompatActivity() , SensorEventListener{
                 time.toULong()
             )
 
-            if (acc > 0.005F){
+            if (acc > 0.015F){
                 diceViewModel.roll()
             }
         }
